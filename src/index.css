@@ -1487,19 +1487,28 @@ a:hover {
 }
 
 
-/* Dark Mode GIF Easter Egg — sits right of the theme toggle in the navbar */
+/* Dark Mode GIF Easter Egg — desktop: pinned to the bottom-right corner */
 #bottom-right-gif {
-  height: 1.8rem;
-  width: auto;
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  max-width: 200px;
   margin: 0;
   pointer-events: none;
+  z-index: 50;
   opacity: 0.8;
   mix-blend-mode: screen;
 }
 
+/* Phones: the fixed corner gif overlaps content on small screens, so inline
+   it in the navbar beside the theme toggle instead */
 @media screen and (max-width: 768px) {
   #bottom-right-gif {
+    position: static;
+    max-width: none;
+    width: auto;
     height: 2.4rem;
+    z-index: auto;
   }
 }
 
@@ -1969,13 +1978,22 @@ html[data-theme='light'] #bottom-right-gif {
 }
 
 .about-photo img {
-  height: 210px;
+  height: 280px;
   width: auto;
   max-width: 100%;
   display: block;
   border: 1px solid var(--divider-color);
   border-radius: 6px;
   background: var(--background-color-alt);
+}
+
+/* Aviation + touch-grass strips read larger on desktop. Scoped to the
+   desktop range so the max-width:640px rule below still drives the mobile
+   (full-width) layout for these photos. */
+@media screen and (min-width: 641px) {
+  .about-strip-lg .about-photo img {
+    height: 360px;
+  }
 }
 
 .about-photo figcaption {
@@ -2178,6 +2196,80 @@ html[data-theme='light'] #bottom-right-gif {
 
   .blog-post-date {
     font-size: 0.8rem;
+  }
+}
+
+/* Blog footer — social handles, centered */
+.blog-social {
+  text-align: center;
+}
+
+/* Sign-off at the end of each post: a divider separates it from the body.
+   (It lives inside the article's own section-wrapper, so no border box of
+   its own.) */
+.blog-social-end {
+  margin-top: 2.5rem;
+  padding-top: 1.8rem;
+  border-top: 1px dashed var(--divider-color);
+}
+
+/* neutralize the global "* + *" margins inside the centered footer */
+.blog-social *,
+.blog-social *+* {
+  margin-top: 0;
+}
+
+.blog-social-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-color-alt);
+  opacity: 0.7;
+  margin: 0 0 1.1rem 0;
+}
+
+.blog-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem 1.5rem;
+}
+
+.blog-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  opacity: 0.8;
+  transition: color 0.2s, opacity 0.2s, transform 0.2s;
+}
+
+/* beat the global a:link/a:visited so the handles read in the muted tone */
+.blog-social-link:link,
+.blog-social-link:visited {
+  color: var(--text-color-alt);
+}
+
+.blog-social-link svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex: none;
+}
+
+.blog-social-link:hover {
+  color: var(--accent-color);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* touch devices: give each handle a comfortable tap target */
+@media (hover: none) and (pointer: coarse) {
+  .blog-social-link {
+    padding: 0.4rem 0.2rem;
   }
 }
 
