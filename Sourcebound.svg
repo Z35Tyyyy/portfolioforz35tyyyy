@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Sourcebound — answers bound to their sources">
+  <defs>
+    <marker id="sb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#aaaaaa"/>
+    </marker>
+    <marker id="sb-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f08080"/>
+    </marker>
+    <style>
+      .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#000000"/>
+  <rect x="24" y="24" width="1552" height="852" fill="none" stroke="#333333" stroke-width="2"/>
+
+  <!-- wordmark -->
+  <text class="mono" x="96" y="228" fill="#ffffff" font-size="104" font-weight="700" letter-spacing="6">sourcebound</text>
+  <text class="mono" x="100" y="296" fill="#aaaaaa" font-size="38" letter-spacing="2">answers bound to their sources</text>
+  <line x1="96" y1="352" x2="1504" y2="352" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- pipeline -->
+  <g class="mono" font-size="30" text-anchor="middle">
+    <rect x="145" y="470" width="290" height="104" fill="#111111" stroke="#aaaaaa" stroke-width="2" rx="4"/>
+    <text x="290" y="530" fill="#ffffff">retrieve</text>
+
+    <rect x="485" y="470" width="290" height="104" fill="#111111" stroke="#aaaaaa" stroke-width="2" rx="4"/>
+    <text x="630" y="530" fill="#ffffff">grade chunks</text>
+
+    <rect x="825" y="470" width="290" height="104" fill="#111111" stroke="#aaaaaa" stroke-width="2" rx="4"/>
+    <text x="970" y="530" fill="#ffffff">answer</text>
+
+    <rect x="1165" y="470" width="290" height="104" fill="#111111" stroke="#f08080" stroke-width="2" rx="4"/>
+    <text x="1310" y="530" fill="#f08080">verify cites</text>
+  </g>
+
+  <g stroke="#aaaaaa" stroke-width="2" marker-end="url(#sb-arrow)">
+    <line x1="437" y1="522" x2="481" y2="522"/>
+    <line x1="777" y1="522" x2="821" y2="522"/>
+  </g>
+  <line x1="1117" y1="522" x2="1161" y2="522" stroke="#f08080" stroke-width="2" marker-end="url(#sb-arrow-accent)"/>
+
+  <!-- bad path -->
+  <path d="M 630 574 L 630 664 L 1310 664 L 1310 610" fill="none" stroke="#f08080" stroke-width="2" stroke-dasharray="8 8" marker-end="url(#sb-arrow-accent)"/>
+  <text class="mono" x="700" y="700" fill="#f08080" font-size="26">not supported by the documents → refuse, no citations</text>
+
+  <!-- stack -->
+  <text class="mono" x="96" y="812" fill="#aaaaaa" font-size="28" letter-spacing="3">python · fastapi · langgraph · pinecone · gemini</text>
+</svg>

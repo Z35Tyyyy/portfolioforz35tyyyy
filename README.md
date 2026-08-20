@@ -12,7 +12,7 @@ My personal portfolio and blog. I work in security, so naturally the website pre
 
 Calling it "architecture" is generous, but here's what you're looking at:
 
-- **One HTML file.** `index.html` is 1,843 lines long and contains the entire website — home, projects, about, blog — all of it. "Navigating" between pages means hiding the divs you're not looking at. Computer scientists call this a Single Page Application. I call it honesty.
+- **One HTML file.** `index.html` is 1,947 lines long and contains the entire website — home, projects, about, blog — all of it. "Navigating" between pages means hiding the divs you're not looking at. Computer scientists call this a Single Page Application. I call it honesty.
 
 - **Routing.** The nav links have real-looking hrefs and click handlers that immediately `preventDefault()`. The URL bar is decorative. The Back button works because I taught it to, manually, with `pushState`.
 
