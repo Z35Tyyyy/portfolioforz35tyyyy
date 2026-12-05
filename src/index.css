@@ -17,6 +17,8 @@
   --background-color-alt: #111;
   --accent-color: lightcoral;
   --divider-color: rgba(255, 255, 255, 0.25);
+  /* quiet meta text (years, hints); stays >= 4.5:1 on --background-color and --background-color-alt */
+  --text-color-faint: #858585;
 
   --font-weight-normal: 500;
   --font-weight-medium: 600;
@@ -38,6 +40,7 @@
   --background-color-alt: #e8e8e3;
   --accent-color: #c0392b;
   --divider-color: rgba(0, 0, 0, 0.15);
+  --text-color-faint: #5f5f5b;
 }
 
 * {
@@ -703,6 +706,7 @@ a:hover {
   font-size: 1.1rem;
   margin: 0;
   margin-bottom: 1.5rem;
+  text-transform: none;
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -879,9 +883,8 @@ a:hover {
 }
 
 .pw-year {
-  font-size: 0.65rem;
-  color: var(--text-color-alt);
-  opacity: 0.55;
+  font-size: max(11px, 0.6875rem);
+  color: var(--text-color-faint);
   letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1434,6 +1437,29 @@ a:hover {
   animation-play-state: paused;
 }
 
+/* reduced motion: stop the ticker and wrap every logo into view instead */
+@media (prefers-reduced-motion: reduce) {
+  .logoloop-track.horizontal.logoloop-css-marquee {
+    animation: none;
+    width: 100%;
+  }
+
+  .logoloop-css-marquee > .logoloop-list[aria-hidden] {
+    display: none;
+  }
+
+  .logoloop-css-marquee > .logoloop-list {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1rem;
+  }
+
+  .logoloop-root .logoloop-fade {
+    display: none;
+  }
+}
+
 /* sticky :hover on touch would freeze the marquee after a tap */
 @media (hover: none) {
   .logoloop-hoverable:hover .logoloop-css-marquee {
@@ -1519,10 +1545,9 @@ html[data-theme='light'] #bottom-right-gif {
 /* ====== Dino Game ====== */
 .dino-hint {
   font-size: 0.75rem;
-  color: var(--text-color-alt);
+  color: var(--text-color-faint);
   margin: 0 0 0.8rem 0;
   letter-spacing: 0.05em;
-  opacity: 0.6;
 }
 
 .dino-hint-tap {
@@ -1720,9 +1745,8 @@ html[data-theme='light'] #bottom-right-gif {
 }
 
 .polaroid-year {
-  font-size: 0.7rem;
-  color: var(--text-color-alt);
-  opacity: 0.6;
+  font-size: max(11px, 0.7rem);
+  color: var(--text-color-faint);
   letter-spacing: 0.1em;
   font-variant-numeric: tabular-nums;
   margin: 0;
@@ -1920,30 +1944,6 @@ html[data-theme='light'] #bottom-right-gif {
 .about-currently cite {
   font-style: italic;
   color: var(--text-color-alt);
-}
-
-.status-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4ade80;
-  margin-right: 0.5rem;
-  vertical-align: middle;
-  box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
-  animation: status-pulse 2s ease-in-out infinite;
-}
-
-@keyframes status-pulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.4;
-  }
 }
 
 .about-list {
